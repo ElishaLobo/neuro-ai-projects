@@ -1,191 +1,147 @@
-# 📘 Machine Learning Pipeline Documentation
+# Neuro-AI Projects
 
- 1. Overview
+A portfolio of computational neuroscience and machine learning projects built on real clinical datasets. Each project tackles a different problem in neuroimaging, disorder prediction, signal processing, or biological simulation.
 
-This repository implements a complete ML pipeline for classification tasks on structured survey/clinical datasets.  
-It is designed for reproducibility, interpretability (via SHAP and feature selection), and robust evaluation.  
+**Live portfolio:** https://ElishaLobo.github.io/neuro-ai-projects
 
-The pipeline includes:
+---
 
-- Data Preprocessing: cleaning, exclusion rules, VIF filtering, scaling, imputation.  
-- Model Training: Linear models (Logistic Regression L2/L1, ElasticNet), Random Forests, XGBoost.  
-- Evaluation: ROC/PR/Calibration/Decision Curve Analysis, bootstrap AUC confidence intervals, ablation studies.  
-- Feature Selection: consensus features via RFE, L1 regularization, SHAP.  
-- Visualization: SHAP plots, confusion matrices, ROC/PR curves, ablation curves.  
-- Gender-specific Analysis: stratified training and interpretation.  
+## Projects
 
+| # | Project | Dataset | Method | Result |
+|---|---------|---------|--------|--------|
+| 01 | [Brain Connectivity Analysis](projects/01_graph_neural_brain/) | OASIS MRI, Frontal ADHD EEG | GNN (GCN + GAT), Classical ML | 80% dementia detection, 69% ADHD CV |
+| 02 | [Behavioral Disorder Prediction](projects/02_behavioral_disorder_prediction/) | ADHD symptoms, Neurocognitive, Alzheimer biomarkers | Ensemble + MLP + SHAP | 98% ADHD, 95% AUC Alzheimer |
+| 03 | [Neural Signal Denoising](projects/03_neural_signal_denoising/) | Parkinson voice/speech, Sleep EEG | Conv Autoencoder + MLP | 91% Parkinson, 90% sleep stages |
+| 04 | [Brain Age Prediction](projects/04_brain_age_prediction/) | OASIS MRI | Ridge, GradientBoosting, MLP | MAE 5.1 yrs, demented brains +2.76 yr BAG vs healthy |
+| 05 | [STDP Plasticity Simulator](projects/05_stdp_plasticity_simulator/) | Simulated (from scratch) | LIF neurons, Poisson spikes, STDP | 2.8x specialisation, correlated synapses 1.0 vs uncorrelated 0.35 |
+| 06 | [Conduct Disorder Analysis](projects/06_conduct_disorder/) | Synthetic ABCD Study cohort (n=2000) | XGBoost, RF, SHAP, Logistic Regression | ODD OR=15x, substance use OR=13x, ADHD OR=10x in CD |
 
+Projects 01-04 load datasets automatically via [neurodatasets](https://github.com/neurodatasets/neurodatasets). Project 05 uses no external data. Project 06 uses a synthetic cohort calibrated to published ABCD Study statistics.
 
- 2. Installation
+---
 
-# 2.1. Python Environment
+## Project Details
 
-Recommended: Python 3.10+
+### 01 — Brain Connectivity Analysis
+Experiment 1 uses the OASIS longitudinal MRI dataset to detect dementia using a Graph Neural Network. Each subject becomes a graph where nodes are MRI biomarkers and edges encode feature correlations. A GCN + GAT architecture learns graph-level representations for binary classification.
 
-Create a virtual environment:
+Experiment 2 classifies ADHD vs Control from frontal lobe EEG connectivity (48 subjects). Because 48 subjects is too few for a GNN, classical ML with 5-fold cross-validation is used instead. This demonstrates choosing the right tool for the data size.
 
-```bash
-python3 -m venv venv
-source venv/bin/activate   # Linux/Mac
-venv\Scripts\activate      # Windows
-```
+### 02 — Behavioral Disorder Prediction
+Three classification tasks on real clinical data. Each task runs an ensemble of Random Forest, Gradient Boosting, XGBoost and Logistic Regression alongside a deep MLP. SHAP values from XGBoost identify which features drive each prediction.
 
-# 2.2. Required Packages
+### 03 — Neural Signal Denoising
+A 1D convolutional autoencoder with a spectral loss function (MSE + PSD) denoises acoustic and EEG feature vectors. An MLP classifier is then trained on the denoised representations. The sleep stage experiment windows 93k EEG time steps into 2800+ labelled segments across 6 sleep stages.
 
-Install dependencies via pip:
+### 04 — Brain Age Prediction
+Predicts chronological age from six MRI biomarkers (nWBV, eTIV, ASF, MMSE, EDUC, SES) and computes the Brain Age Gap (BAG = predicted age - actual age). A positive BAG indicates the brain appears structurally older than expected. The analysis shows demented subjects have a systematically higher BAG, consistent with accelerated neurodegeneration in Alzheimer's disease.
 
-```bash
-pip install numpy pandas matplotlib seaborn scikit-learn xgboost statsmodels shap joblib
-```
+### 05 — STDP Plasticity Simulator
+A from-scratch simulation of spike-timing-dependent plasticity using Leaky Integrate-and-Fire neurons and Poisson spike trains. Four experiments demonstrate: the STDP learning window, single synapse weight evolution, competitive specialisation across a 10-input network, and pattern selectivity learning. No external libraries beyond NumPy and Matplotlib.
 
-# 2.3. Optional (for exporting plots with readable text)
+### 06 — Conduct Disorder Analysis
+Three experiments examining conduct disorder (CD) in adolescents. Experiment 1 predicts CD diagnosis from 14 personality traits (callous-unemotional traits, impulsivity, empathy, BIS/BAS, aggression, prosocial behaviour) using four classifiers with 5-fold cross-validation. Experiment 2 runs sex-stratified SHAP analysis to show which traits differ most between male and female CD profiles — males are driven more by overt aggression and CU traits, females by anxiety and prosocial deficits. Experiment 3 ranks the mental health conditions most associated with CD by odds ratio: ODD (15x), substance use (13x), and ADHD (10x) are the strongest, with a co-occurrence heatmap showing how conditions cluster together.
 
-```bash
-pip install pillow
-```
+The cohort (n=2000, ages 12-17, 5.8% CD prevalence) is synthetic but calibrated to the ABCD Study (Adolescent Brain Cognitive Development) distributions reported in Brislin et al. (2021) and Berluti et al. (2026). The actual ABCD dataset requires NIH Data Archive institutional access.
 
+---
 
-
- 3. Project Structure
-
-```
-├── data_cleaner.py         # (utility cleaning functions for raw dataset)
-├── preprocessing.py        # Data loading, exclusions, cohort summaries, scaling
-├── models.py               # Model definitions and tuning
-├── evaluation.py           # Evaluation utilities, metrics, ablation sweeps
-├── feature_selection.py    # Feature selection with RFE, L1, SHAP
-├── plotting.py             # Plotting functions (ROC, PR, SHAP, ablations)
-├── main.py                 # Orchestration script (end-to-end pipeline)
-├── final_merged_dataset.csv # Input dataset (not provided here)
-└── Output/                 # Generated reports, plots, CSVs
-```
-
-
-
- 4. Module Details
-
-# 4.1. `preprocessing.py`
-
-Handles all data preparation:
-
-- `load_data(path)`: load CSV into pandas DataFrame.  
-- `apply_exclusions(df)`: remove leakage-prone features (bullying-related, sum/total/score).  
-- `summarize_cohort(df)`: cohort statistics (N, gender split, age mean/sd).  
-- `extract_features_and_metadata(df)`: split into X (features), y (labels), ids, gender.  
-- `split_data(...)`: stratified train/test split with metadata logging.  
-- `compute_vif(X)`: Variance Inflation Factor for multicollinearity.  
-- `filter_vif_features(...)`: remove high-VIF features.  
-- `scale_data(...)`: impute missing values, standardize continuous variables, preserve binary and skipped columns.  
-
-
-
-# 4.2. `models.py`
-
-Defines training functions:
-
-- `train_logistic_regression`: L2 Logistic Regression baseline.  
-- `train_logreg_l1_cv`: L1 Logistic Regression with CV (for feature sparsity).  
-- `train_elastic_net`: Logistic Regression with ElasticNet penalty.  
-- `tune_random_forest`: RandomizedSearchCV over RF hyperparameters.  
-- `tune_xgboost`: RandomizedSearchCV over XGB hyperparameters.  
-
-
-
-# 4.3. `evaluation.py`
-
-Provides metrics and evaluation utilities:
-
-- `compute_metrics`: accuracy, AUC, F1, sensitivity, specificity, confusion matrix counts.  
-- `auc_bootstrap_ci`: bootstrap AUC confidence intervals.  
-- `evaluate_model`: fits a model, evaluates on test set, plots confusion matrix.  
-- `ablation_sweep`: ablation studies — evaluate model with increasing top-k features.  
-
-
-
-# 4.4. `feature_selection.py`
-
-Implements feature selection methods:
-
-- L1 Logistic Regression-based selection.  
-- RFE (Recursive Feature Elimination).  
-- SHAP-based feature importance (from Random Forest/XGB).  
-- Consensus selection across methods.  
-
-Outputs CSVs of selected features, SHAP scores, and consensus lists.
-
-
-
-# 4.5. `plotting.py`
-
-Generates all visualizations:
-
-- ROC, Precision-Recall, Calibration curves.  
-- Decision Curve Analysis.  
-- SHAP bar plots.  
-- Confusion matrices.  
-- Ablation curves (AUC vs #features).  
-
-
-
-# 4.6. `main.py`
-
-The orchestration script — runs the entire pipeline:
-
-1. Load data → exclusions → extract features/metadata.  
-2. Stratified split into train/test, save IDs.  
-3. Cohort summaries written to CSV.  
-4. Train models: Logistic (L2/L1), ElasticNet, RF, XGB.  
-5. Evaluate all models on test set → save metrics + plots.  
-6. Bootstrap AUC confidence intervals.  
-7. Consensus feature selection → SHAP visualizations.  
-8. Ablation sweeps for RF/L1.  
-9. Gender-specific training and analysis.  
-10. Save all outputs under `Output/`.  
-
-
-
- 5. Running the Pipeline
-
-Make sure `final_merged_dataset.csv` is in the project root.
-
-Run:
+## Installation
 
 ```bash
-python main.py
+git clone https://github.com/ElishaLobo/neuro-ai-projects.git
+cd neuro-ai-projects
+python -m venv .venv
+source .venv/bin/activate        # Mac/Linux
+# .venv\Scripts\activate         # Windows
+pip install -r requirements.txt
 ```
 
-Artifacts will appear in the `Output/` directory:
+PyTorch Geometric requires a separate install step:
 
-- CSV Reports:  
-  - `MODEL_SUMMARY.csv`: performance metrics  
-  - `AUC_CI_all_models.csv`: bootstrap AUC CIs  
-  - `CONSENSUS.csv`: consensus-selected features  
-  - `ABLATION_RF.csv`, `ABLATION_L1.csv`: ablation results  
-  - `gender_eval.csv`: gender-specific evaluations  
+```bash
+pip install torch-geometric
+pip install torch-scatter torch-sparse -f https://data.pyg.org/whl/torch-2.0.0+cpu.html
+```
 
-- Figures:  
-  - ROC, PR, calibration, decision curves  
-  - Confusion matrices per model/gender  
-  - SHAP summary bar plots (full & consensus features)  
-  - Ablation AUC vs feature count  
+Check your torch version first if the above fails:
 
-- Metadata:  
-  - `run_report.json`: reproducibility info (seed, exclusions, N)  
-  - `SPLIT_IDS.json`: train/test subject IDs  
+```bash
+python -c "import torch; print(torch.__version__)"
+```
 
+---
 
+## Running the Projects
 
- 6. Extending the Pipeline
+Each script saves all outputs (plots and a summary.txt) to a `results/` subfolder. Nothing is printed to terminal beyond progress logs.
 
-- Adding new models: Implement training in `models.py`, update `main.py` evaluation loop.  
-- Custom exclusions: Adjust regex/flags in `apply_exclusions()`.  
-- Feature selection methods: Extend `feature_selection.py` with additional selectors.  
-- Visualization: Add new plots in `plotting.py` and hook them in `main.py`.  
+```bash
+python projects/01_graph_neural_brain/brain_gnn.py
+python projects/02_behavioral_disorder_prediction/behavioral_disorder_prediction.py
+python projects/03_neural_signal_denoising/neural_signal_denoising.py
+python projects/04_brain_age_prediction/brain_age_prediction.py
+python projects/05_stdp_plasticity_simulator/stdp_simulator.py
+python projects/06_conduct_disorder/conduct_disorder.py
+```
 
+Output files are written to:
 
+```
+results/
+    01_brain_gnn/
+        training_curves.png
+        adhd_cv_results.png
+        summary.txt
+    02_disorder_prediction/
+        shap_adhd.png
+        shap_neurocognitive.png
+        shap_alzheimer.png
+        learning_curves.png
+        summary.txt
+    03_signal_denoising/
+        snr_comparison.png
+        classifier_accuracy.png
+        parkinson_speech_report.png
+        summary.txt
+    04_brain_age/
+        predicted_vs_actual.png
+        model_comparison.png
+        brain_age_gap.png
+        feature_importance.png
+        summary.txt
+    05_stdp/
+        stdp_window.png
+        single_synapse.png
+        network_competition.png
+        pattern_selectivity.png
+        summary.txt
+    06_conduct_disorder/
+        personality_feature_importance.png
+        shap_male.png
+        shap_female.png
+        sex_comparison.png
+        comorbidity_ranking.png
+        comorbidity_heatmap.png
+        summary.txt
+```
 
- 7. Reproducibility Notes
+---
 
-- Random seeds (`SEED=42`) are fixed across models, CV, and bootstrapping.  
-- Scaling and imputation are fit only on training data (test transformed).  
-- All splits, exclusions, and feature sets are saved for transparency.  
+## Tech Stack
+
+| Category | Libraries |
+|----------|-----------|
+| Deep Learning | PyTorch, PyTorch Geometric |
+| Classical ML | Scikit-learn, XGBoost |
+| Explainability | SHAP |
+| Signal Processing | SciPy |
+| Neuroscience Data | neurodatasets |
+| Visualisation | Matplotlib |
+
+---
+
+## License
+
+MIT
