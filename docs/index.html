@@ -3,340 +3,447 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neuro-AI Portfolio</title>
+  <title>Neuro-AI Projects — Elisha Lobo</title>
   <style>
-    :root {
-      --bg:       #0a0e1a;
-      --surface:  #111827;
-      --card:     #1a2235;
-      --accent:   #6c63ff;
-      --accent2:  #00d4aa;
-      --text:     #e2e8f0;
-      --muted:    #8892a4;
-      --border:   #2d3748;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --border:    #21262d;
+      --text:      #e6edf3;
+      --muted:     #8b949e;
+      --blue:      #58a6ff;
+      --green:     #3fb950;
+      --orange:    #d29922;
+      --red:       #f78166;
+      --purple:    #bc8cff;
+    }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       line-height: 1.6;
     }
 
-    /* ── NAV ── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(10,14,26,.85);
-      backdrop-filter: blur(12px);
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Header ── */
+    header {
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: .5rem; }
+    header p  { color: var(--muted); font-size: 1.05rem; max-width: 600px; margin: 0 auto .8rem; }
+    .badge-row { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: .8rem; }
+    .badge {
+      background: var(--border);
+      color: var(--muted);
+      font-size: .78rem;
+      padding: .25rem .7rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+    .badge.green  { color: var(--green);  border-color: var(--green); }
+    .badge.blue   { color: var(--blue);   border-color: var(--blue); }
+    .badge.purple { color: var(--purple); border-color: var(--purple); }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
       padding: .9rem 2rem;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .nav-brand { font-weight: 700; font-size: 1.1rem; color: var(--accent); letter-spacing: .04em; }
-    .nav-links a { color: var(--muted); text-decoration: none; margin-left: 1.6rem; font-size: .9rem; transition: color .2s; }
-    .nav-links a:hover { color: var(--text); }
-
-    /* ── HERO ── */
-    .hero {
-      min-height: 92vh;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; padding: 4rem 2rem;
-      background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(108,99,255,.18) 0%, transparent 70%);
-    }
-    .hero-badge {
-      display: inline-block; background: rgba(108,99,255,.15);
-      border: 1px solid rgba(108,99,255,.4);
-      color: #a29bfe; border-radius: 100px; padding: .3rem 1rem;
-      font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.5rem;
-    }
-    .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.2rem; }
-    .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 580px; margin-bottom: 2.4rem; }
-    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-    .btn {
-      display: inline-flex; align-items: center; gap: .45rem;
-      padding: .75rem 1.6rem; border-radius: 8px; font-size: .95rem;
-      font-weight: 600; text-decoration: none; transition: all .2s; cursor: pointer; border: none;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: #7c74ff; transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ── STATS STRIP ── */
-    .stats {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 3rem;
-      padding: 2.5rem 2rem;
-      border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-wrap: wrap;
     }
-    .stat-item { text-align: center; }
-    .stat-value { font-size: 2rem; font-weight: 800; color: var(--accent2); }
-    .stat-label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+    nav a { color: var(--muted); font-size: .9rem; transition: color .2s; }
+    nav a:hover { color: var(--text); text-decoration: none; }
 
-    /* ── SECTIONS ── */
-    section { padding: 5rem 2rem; max-width: 1160px; margin: 0 auto; }
-    .section-label { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .6rem; }
-    .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: .8rem; }
-    .section-sub { color: var(--muted); max-width: 540px; margin-bottom: 3rem; }
+    /* ── Main layout ── */
+    main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem; }
 
-    /* ── PROJECTS GRID ── */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
-    .project-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.8rem;
-      transition: border-color .25s, transform .2s;
+    section { margin-bottom: 4rem; }
+    section h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: .5rem;
+      margin-bottom: 1.5rem;
     }
-    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .project-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
-    .project-icon { font-size: 2.2rem; }
-    .project-num { font-size: .75rem; color: var(--muted); font-weight: 600; background: rgba(108,99,255,.1); padding: .2rem .6rem; border-radius: 100px; }
-    .project-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .6rem; }
-    .project-card p { color: var(--muted); font-size: .88rem; line-height: 1.65; margin-bottom: 1.2rem; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem; }
+
+    /* ── Stats row ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .stat-card .num  { font-size: 1.9rem; font-weight: 700; color: var(--blue); }
+    .stat-card .lbl  { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+
+    /* ── Project cards ── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 1.4rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--blue); transform: translateY(-2px); }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: .8rem;
+      margin-bottom: .8rem;
+    }
+    .card-num {
+      background: var(--border);
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 600;
+      padding: .2rem .55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: .15rem;
+    }
+    .card h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+    .card p   { font-size: .88rem; color: var(--muted); margin: .4rem 0 .9rem; line-height: 1.55; }
+
+    .tag-row  { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .9rem; }
     .tag {
-      font-size: .72rem; font-weight: 600; padding: .2rem .6rem; border-radius: 100px;
-      background: rgba(108,99,255,.12); color: #a29bfe; border: 1px solid rgba(108,99,255,.25);
+      font-size: .74rem;
+      padding: .18rem .55rem;
+      border-radius: 20px;
+      border: 1px solid;
     }
-    .project-metric {
-      display: flex; align-items: center; gap: .5rem;
-      background: rgba(0,212,170,.07); border: 1px solid rgba(0,212,170,.2);
-      border-radius: 8px; padding: .5rem .8rem;
-      font-size: .82rem; color: var(--accent2); font-weight: 600;
+    .tag.blue   { color: var(--blue);   border-color: #1f4173; background: #0d2342; }
+    .tag.green  { color: var(--green);  border-color: #1a4228; background: #0a2318; }
+    .tag.orange { color: var(--orange); border-color: #4a3800; background: #271e00; }
+    .tag.purple { color: var(--purple); border-color: #3d2762; background: #1e1030; }
+    .tag.red    { color: var(--red);    border-color: #5a1f16; background: #2d0d08; }
+
+    .result-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .7rem .9rem;
+    }
+    .result-box .rlabel { font-size: .72rem; color: var(--muted); margin-bottom: .35rem; text-transform: uppercase; letter-spacing: .05em; }
+    .result-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: .2rem; }
+    .result-row:last-child { margin-bottom: 0; }
+    .result-row .metric { font-size: .82rem; color: var(--muted); }
+    .result-row .value  { font-size: .88rem; font-weight: 600; }
+    .value.green  { color: var(--green); }
+    .value.blue   { color: var(--blue); }
+    .value.orange { color: var(--orange); }
+    .value.purple { color: var(--purple); }
+    .value.red    { color: var(--red); }
+
+    /* ── Comorbidity table ── */
+    .comorb-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    .comorb-table th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 500;
+      padding: .4rem .6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .comorb-table td { padding: .45rem .6rem; border-bottom: 1px solid var(--border); }
+    .comorb-table tr:last-child td { border-bottom: none; }
+    .or-bar {
+      display: inline-block;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--blue);
+      vertical-align: middle;
+      margin-right: .4rem;
     }
 
-    /* ── TECH STACK ── */
-    .tech-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .tech-pill {
-      display: flex; align-items: center; gap: .5rem;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 100px; padding: .5rem 1.1rem; font-size: .85rem; font-weight: 500;
-      transition: border-color .2s;
-    }
-    .tech-pill:hover { border-color: var(--accent); }
-    .tech-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); }
-
-    /* ── RESULTS TABLE ── */
-    .results-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
-    .results-table th { background: var(--surface); padding: .9rem 1.2rem; text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
-    .results-table td { padding: .9rem 1.2rem; border-top: 1px solid var(--border); font-size: .9rem; }
-    .results-table tr:hover td { background: rgba(108,99,255,.05); }
-    .metric-good { color: var(--accent2); font-weight: 700; }
-
-    /* ── FOOTER ── */
+    /* ── Footer ── */
     footer {
-      border-top: 1px solid var(--border); background: var(--surface);
-      padding: 2.5rem 2rem; text-align: center; color: var(--muted); font-size: .85rem;
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: .84rem;
+      border-top: 1px solid var(--border);
     }
-    footer a { color: var(--accent); text-decoration: none; }
-
-    @media (max-width: 600px) {
-      .nav-links { display: none; }
-      .stats { gap: 1.5rem; }
-    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <span class="nav-brand">🧠 Neuro-AI</span>
-  <div class="nav-links">
-    <a href="#projects">Projects</a>
-    <a href="#results">Results</a>
-    <a href="#stack">Stack</a>
-    <a href="https://github.com/ElishaLobo/neuro-ai-projects" target="_blank">GitHub ↗</a>
+<header>
+  <h1>🧠 Neuro-AI Projects</h1>
+  <p>Computational neuroscience and machine learning on real clinical datasets — from brain connectivity to disorder prediction to synaptic plasticity.</p>
+  <div class="badge-row">
+    <span class="badge green">6 Projects</span>
+    <span class="badge blue">PyTorch · XGBoost · SHAP</span>
+    <span class="badge purple">Elisha Lobo</span>
   </div>
+</header>
+
+<nav>
+  <a href="#projects">Projects</a>
+  <a href="#conduct">Conduct Disorder</a>
+  <a href="#stack">Tech Stack</a>
+  <a href="https://github.com/ElishaLobo/neuro-ai-projects" target="_blank">GitHub ↗</a>
 </nav>
 
-<!-- HERO -->
-<div class="hero">
-  <span class="hero-badge">Computational Neuroscience × Machine Learning</span>
-  <h1>Decoding the Brain<br>with <span>Deep Learning</span></h1>
-  <p>A portfolio of ML systems for neural signal processing, brain connectivity analysis, and disorder risk prediction.</p>
-  <div class="hero-ctas">
-    <a href="#projects" class="btn btn-primary">View Projects</a>
-    <a href="https://github.com/ElishaLobo/neuro-ai-projects" target="_blank" class="btn btn-outline">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-      View on GitHub
-    </a>
+<main>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card"><div class="num">6</div><div class="lbl">Projects</div></div>
+    <div class="stat-card"><div class="num">10+</div><div class="lbl">Datasets</div></div>
+    <div class="stat-card"><div class="num">98%</div><div class="lbl">Best accuracy</div></div>
+    <div class="stat-card"><div class="num">5.1yr</div><div class="lbl">Brain age MAE</div></div>
+    <div class="stat-card"><div class="num">15x</div><div class="lbl">ODD odds ratio</div></div>
+    <div class="stat-card"><div class="num">2.8x</div><div class="lbl">STDP specialisation</div></div>
   </div>
-</div>
 
-<!-- STATS -->
-<div class="stats">
-  <div class="stat-item"><div class="stat-value">5</div><div class="stat-label">Projects</div></div>
-  <div class="stat-item"><div class="stat-value">92%</div><div class="stat-label">Brain Classification Acc.</div></div>
-  <div class="stat-item"><div class="stat-value">0.87</div><div class="stat-label">Disorder Prediction AUC</div></div>
-  <div class="stat-item"><div class="stat-value">+15dB</div><div class="stat-label">SNR Improvement</div></div>
-  <div class="stat-item"><div class="stat-value">3</div><div class="stat-label">Deep Learning Architectures</div></div>
-</div>
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-label">Featured Work</div>
-  <h2 class="section-title">Projects</h2>
-  <p class="section-sub">End-to-end ML pipelines applied to neuroimaging, clinical assessment, and signal processing.</p>
-
-  <div class="projects-grid">
-    <div class="project-card">
-      <div class="project-card-header">
-        <span class="project-icon">🕸️</span>
-        <span class="project-num">01</span>
+      <!-- 01 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">01</span>
+          <h3>Brain Connectivity Analysis</h3>
+        </div>
+        <p>GNN (GCN + GAT) for dementia detection from OASIS MRI graphs. Classical ML with 5-fold CV for ADHD EEG classification — demonstrating the right tool for each dataset size.</p>
+        <div class="tag-row">
+          <span class="tag blue">PyTorch Geometric</span>
+          <span class="tag blue">GCN · GAT</span>
+          <span class="tag green">OASIS MRI</span>
+          <span class="tag orange">SVM · RF</span>
+        </div>
+        <div class="result-box">
+          <div class="rlabel">Results</div>
+          <div class="result-row"><span class="metric">Dementia detection (GNN)</span><span class="value green">80% accuracy</span></div>
+          <div class="result-row"><span class="metric">ADHD CV accuracy (SVM)</span><span class="value blue">69% (5-fold)</span></div>
+        </div>
       </div>
-      <h3>GNN for Brain Connectivity</h3>
-      <p>Graph Neural Network that models functional connectivity as a graph, using GCN layers + GAT attention to predict cognitive states from connectome data.</p>
-      <div class="project-tags">
-        <span class="tag">PyTorch Geometric</span><span class="tag">GCN</span><span class="tag">GAT</span><span class="tag">NetworkX</span>
+
+      <!-- 02 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">02</span>
+          <h3>Behavioral Disorder Prediction</h3>
+        </div>
+        <p>Three clinical classification tasks using ensemble ML and deep MLP. SHAP explanations reveal which biomarkers drive each diagnosis across ADHD, neurocognitive, and Alzheimer datasets.</p>
+        <div class="tag-row">
+          <span class="tag blue">XGBoost</span>
+          <span class="tag blue">MLP</span>
+          <span class="tag orange">SHAP</span>
+          <span class="tag green">Alzheimer biomarkers</span>
+        </div>
+        <div class="result-box">
+          <div class="rlabel">Results</div>
+          <div class="result-row"><span class="metric">ADHD classification</span><span class="value green">98% accuracy</span></div>
+          <div class="result-row"><span class="metric">Alzheimer AUC</span><span class="value blue">0.95</span></div>
+          <div class="result-row"><span class="metric">Neurocognitive AUC</span><span class="value orange">0.82</span></div>
+        </div>
       </div>
-      <div class="project-metric">🎯 92% Classification Accuracy</div>
+
+      <!-- 03 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">03</span>
+          <h3>Neural Signal Denoising</h3>
+        </div>
+        <p>1D convolutional autoencoder with spectral loss (MSE + PSD) denoises Parkinson acoustic features and sleep EEG windows. MLP classifiers trained on the denoised representations.</p>
+        <div class="tag-row">
+          <span class="tag blue">Conv Autoencoder</span>
+          <span class="tag blue">Spectral Loss</span>
+          <span class="tag green">Parkinson voice</span>
+          <span class="tag purple">Sleep EEG</span>
+        </div>
+        <div class="result-box">
+          <div class="rlabel">Results</div>
+          <div class="result-row"><span class="metric">Parkinson classification</span><span class="value green">91% accuracy</span></div>
+          <div class="result-row"><span class="metric">Sleep stages (6 classes)</span><span class="value blue">90% accuracy</span></div>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">04</span>
+          <h3>Brain Age Prediction</h3>
+        </div>
+        <p>Predicts chronological age from MRI biomarkers and computes Brain Age Gap (BAG = predicted − actual age). Demented subjects show +2.76 yr higher BAG, consistent with accelerated neurodegeneration.</p>
+        <div class="tag-row">
+          <span class="tag blue">Ridge Regression</span>
+          <span class="tag blue">Gradient Boosting</span>
+          <span class="tag orange">MLP</span>
+          <span class="tag green">OASIS MRI</span>
+        </div>
+        <div class="result-box">
+          <div class="rlabel">Results</div>
+          <div class="result-row"><span class="metric">Best MAE</span><span class="value green">5.1 years</span></div>
+          <div class="result-row"><span class="metric">Demented Brain Age Gap</span><span class="value red">+2.76 yrs vs healthy</span></div>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">05</span>
+          <h3>STDP Plasticity Simulator</h3>
+        </div>
+        <p>From-scratch spiking neural network implementing Hebbian learning via STDP. Four experiments: learning window curve, single synapse evolution, network competition, and pattern selectivity.</p>
+        <div class="tag-row">
+          <span class="tag purple">LIF Neurons</span>
+          <span class="tag purple">Poisson Spikes</span>
+          <span class="tag orange">STDP</span>
+          <span class="tag blue">NumPy only</span>
+        </div>
+        <div class="result-box">
+          <div class="rlabel">Results</div>
+          <div class="result-row"><span class="metric">Correlated synapses (final weight)</span><span class="value green">1.00</span></div>
+          <div class="result-row"><span class="metric">Uncorrelated synapses</span><span class="value red">0.35</span></div>
+          <div class="result-row"><span class="metric">Specialisation ratio</span><span class="value blue">2.8x</span></div>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">06</span>
+          <h3>Conduct Disorder Analysis</h3>
+        </div>
+        <p>Three experiments: CD diagnosis from 14 personality traits, sex-stratified SHAP profiles (male vs female CD), and comorbidity ranking. Cohort of 2,000 adolescents calibrated to ABCD Study distributions.</p>
+        <div class="tag-row">
+          <span class="tag blue">XGBoost</span>
+          <span class="tag orange">SHAP</span>
+          <span class="tag green">RF · Logistic Reg</span>
+          <span class="tag purple">ABCD Study</span>
+        </div>
+        <div class="result-box">
+          <div class="rlabel">Results</div>
+          <div class="result-row"><span class="metric">Best CV AUC (full cohort)</span><span class="value green">1.00</span></div>
+          <div class="result-row"><span class="metric">Male subgroup AUC</span><span class="value blue">1.00</span></div>
+          <div class="result-row"><span class="metric">Female subgroup AUC</span><span class="value purple">1.00</span></div>
+        </div>
+      </div>
+
     </div>
+  </section>
 
-    <div class="project-card">
-      <div class="project-card-header">
-        <span class="project-icon">📊</span>
-        <span class="project-num">02</span>
-      </div>
-      <h3>Behavioral Disorder Risk Prediction</h3>
-      <p>Multi-modal ensemble (RF + GBM + XGBoost + LR) fused with a deep learning pathway for early-stage disorder risk scoring with SHAP explainability.</p>
-      <div class="project-tags">
-        <span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">PyTorch</span><span class="tag">Multi-modal</span>
-      </div>
-      <div class="project-metric">📈 AUC 0.87</div>
+  <!-- Conduct Disorder deep-dive -->
+  <section id="conduct">
+    <h2>Conduct Disorder — Comorbidity Ranking</h2>
+    <p style="color:var(--muted); font-size:.9rem; margin-bottom:1.2rem;">
+      Odds ratios for co-occurring mental health conditions in CD-positive adolescents vs non-CD peers.
+      Higher OR = stronger association with a conduct disorder diagnosis.
+    </p>
+    <table class="comorb-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Condition</th>
+          <th>Prevalence in CD</th>
+          <th>Odds Ratio</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--muted)">1</td>
+          <td>Oppositional Defiant Disorder</td>
+          <td style="color:var(--red)">52%</td>
+          <td><strong style="color:var(--red)">15.1x</strong></td>
+          <td><span class="or-bar" style="width:100%"></span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--muted)">2</td>
+          <td>Substance Use Disorder</td>
+          <td style="color:var(--orange)">42%</td>
+          <td><strong style="color:var(--orange)">13.4x</strong></td>
+          <td><span class="or-bar" style="width:89%; background:var(--orange)"></span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--muted)">3</td>
+          <td>ADHD</td>
+          <td style="color:var(--orange)">49%</td>
+          <td><strong style="color:var(--orange)">10.1x</strong></td>
+          <td><span class="or-bar" style="width:67%; background:var(--orange)"></span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--muted)">4</td>
+          <td>Sleep Disorder</td>
+          <td style="color:var(--blue)">38%</td>
+          <td><strong style="color:var(--blue)">3.9x</strong></td>
+          <td><span class="or-bar" style="width:26%; background:var(--blue)"></span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--muted)">5</td>
+          <td>Depression</td>
+          <td style="color:var(--blue)">16%</td>
+          <td><strong style="color:var(--blue)">2.0x</strong></td>
+          <td><span class="or-bar" style="width:13%; background:var(--blue)"></span></td>
+        </tr>
+        <tr>
+          <td style="color:var(--muted)">6</td>
+          <td>Anxiety Disorder</td>
+          <td style="color:var(--blue)">21%</td>
+          <td><strong style="color:var(--blue)">1.9x</strong></td>
+          <td><span class="or-bar" style="width:13%; background:var(--blue)"></span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted); font-size:.78rem; margin-top:.8rem;">
+      Dataset: synthetic cohort (n=2,000, ages 12–17) calibrated to ABCD Study distributions.
+      Brislin et al. (2021) Frontiers in Psychiatry · Berluti et al. (2026) JCPP.
+    </p>
+  </section>
+
+  <!-- Tech stack -->
+  <section id="stack">
+    <h2>Tech Stack</h2>
+    <div class="stats" style="grid-template-columns: repeat(auto-fit, minmax(160px,1fr))">
+      <div class="stat-card"><div class="num" style="font-size:1.1rem">PyTorch</div><div class="lbl">Deep learning</div></div>
+      <div class="stat-card"><div class="num" style="font-size:1.1rem">PyG</div><div class="lbl">Graph neural networks</div></div>
+      <div class="stat-card"><div class="num" style="font-size:1.1rem">XGBoost</div><div class="lbl">Gradient boosting</div></div>
+      <div class="stat-card"><div class="num" style="font-size:1.1rem">SHAP</div><div class="lbl">Explainability</div></div>
+      <div class="stat-card"><div class="num" style="font-size:1.1rem">Scikit-learn</div><div class="lbl">Classical ML</div></div>
+      <div class="stat-card"><div class="num" style="font-size:1.1rem">SciPy</div><div class="lbl">Signal processing</div></div>
     </div>
+  </section>
 
-    <div class="project-card">
-      <div class="project-card-header">
-        <span class="project-icon">🌊</span>
-        <span class="project-num">03</span>
-      </div>
-      <h3>Neural Signal Denoising</h3>
-      <p>Deep autoencoders (convolutional + attention-based) for EEG/MEG artifact removal. Custom spectrum-preserving loss maintains neural frequency content.</p>
-      <div class="project-tags">
-        <span class="tag">Conv Autoencoder</span><span class="tag">Attention</span><span class="tag">PyWavelets</span><span class="tag">SciPy</span>
-      </div>
-      <div class="project-metric">📡 +15 dB SNR Improvement</div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-card-header">
-        <span class="project-icon">🧬</span>
-        <span class="project-num">04</span>
-      </div>
-      <h3>Brain Age Prediction</h3>
-      <p>Predicts biological brain age from OASIS MRI biomarkers using Ridge, GradientBoosting &amp; MLP. Computes Brain Age Gap (BAG) as a clinical dementia biomarker.</p>
-      <div class="project-tags">
-        <span class="tag">MRI</span><span class="tag">Regression</span><span class="tag">PyTorch</span><span class="tag">OASIS</span>
-      </div>
-      <div class="project-metric">🎯 MAE 5.1 yrs · BAG analysis</div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-card-header">
-        <span class="project-icon">⚡</span>
-        <span class="project-num">05</span>
-      </div>
-      <h3>STDP Plasticity Simulator</h3>
-      <p>From-scratch LIF neuron simulator with Poisson spike trains and STDP learning. Demonstrates Hebbian synaptic competition and pattern selectivity.</p>
-      <div class="project-tags">
-        <span class="tag">Spiking NNs</span><span class="tag">STDP</span><span class="tag">LIF Neurons</span><span class="tag">NumPy</span>
-      </div>
-      <div class="project-metric">⚡ 2.8x synaptic specialisation</div>
-    </div>
-  </div>
-</section>
-
-<!-- RESULTS -->
-<section id="results">
-  <div class="section-label">Benchmarks</div>
-  <h2 class="section-title">Key Results</h2>
-  <p class="section-sub">Evaluated on held-out test sets using real neuroscience datasets from the neurodatasets package.</p>
-  <table class="results-table">
-    <thead>
-      <tr>
-        <th>Project</th>
-        <th>Model</th>
-        <th>Metric</th>
-        <th>Result</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Brain Connectivity (OASIS)</td>
-        <td>BrainGNN (GCN + GAT)</td>
-        <td>Test Accuracy</td>
-        <td class="metric-good">80%</td>
-      </tr>
-      <tr>
-        <td>Brain Connectivity (ADHD EEG)</td>
-        <td>SVM + 5-fold CV</td>
-        <td>CV Accuracy</td>
-        <td class="metric-good">69%</td>
-      </tr>
-      <tr>
-        <td>Disorder Prediction (ADHD)</td>
-        <td>Ensemble (RF+XGB+LR+GBM)</td>
-        <td>Test Accuracy</td>
-        <td class="metric-good">98%</td>
-      </tr>
-      <tr>
-        <td>Disorder Prediction (Alzheimer)</td>
-        <td>Ensemble</td>
-        <td>AUC-ROC</td>
-        <td class="metric-good">0.95</td>
-      </tr>
-      <tr>
-        <td>Signal Denoising (Parkinson)</td>
-        <td>MLP Classifier</td>
-        <td>Val Accuracy</td>
-        <td class="metric-good">91%</td>
-      </tr>
-      <tr>
-        <td>Signal Denoising (Sleep Stages)</td>
-        <td>Conv Autoencoder + MLP</td>
-        <td>Val Accuracy</td>
-        <td class="metric-good">90%</td>
-      </tr>
-      <tr>
-        <td>Brain Age Prediction</td>
-        <td>Ridge Regression</td>
-        <td>MAE</td>
-        <td class="metric-good">5.1 yrs</td>
-      </tr>
-      <tr>
-        <td>STDP Simulator</td>
-        <td>LIF + STDP (from scratch)</td>
-        <td>Synaptic Specialisation</td>
-        <td class="metric-good">2.8x</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- STACK -->
-<section id="stack">
-  <div class="section-label">Technologies</div>
-  <h2 class="section-title">Tech Stack</h2>
-  <p class="section-sub">Built on the modern Python ML ecosystem for scalable neuroscience research.</p>
-  <div class="tech-grid">
-    <div class="tech-pill"><span class="tech-dot"></span>PyTorch</div>
-    <div class="tech-pill"><span class="tech-dot"></span>PyTorch Geometric</div>
-    <div class="tech-pill"><span class="tech-dot"></span>Scikit-learn</div>
-    <div class="tech-pill"><span class="tech-dot"></span>XGBoost</div>
-    <div class="tech-pill"><span class="tech-dot"></span>SHAP</div>
-    <div class="tech-pill"><span class="tech-dot"></span>SciPy</div>
-    <div class="tech-pill"><span class="tech-dot"></span>PyWavelets</div>
-    <div class="tech-pill"><span class="tech-dot"></span>NetworkX</div>
-    <div class="tech-pill"><span class="tech-dot"></span>NumPy / Pandas</div>
-    <div class="tech-pill"><span class="tech-dot"></span>Matplotlib / Seaborn</div>
-  </div>
-</section>
+</main>
 
 <footer>
-  <p>Built with Python & PyTorch · <a href="https://github.com/ElishaLobo/neuro-ai-projects" target="_blank">github.com/ElishaLobo/neuro-ai-projects</a></p>
+  <p>
+    <a href="https://github.com/ElishaLobo/neuro-ai-projects" target="_blank">GitHub</a>
+    &nbsp;·&nbsp;
+    Built by Elisha Lobo
+  </p>
 </footer>
 
 </body>
